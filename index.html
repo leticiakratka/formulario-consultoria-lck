@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Consultoria - LCK</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ed;
+    --card: #eee9e1;
+    --border: #d4cec4;
+    --gold: #b09a6b;
+    --gold-dark: #8c7a52;
+    --text: #2a2520;
+    --text-light: #6b6259;
+    --input-bg: #faf8f5;
+    --error: #c0392b;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .header p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 40px 36px;
+    border: 1px solid var(--border);
+  }
+
+  .field {
+    margin-bottom: 28px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  label .required {
+    color: var(--error);
+    margin-left: 4px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176, 154, 107, 0.12);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+  }
+
+  .select-wrapper {
+    position: relative;
+  }
+
+  .select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--gold);
+    pointer-events: none;
+  }
+
+  select {
+    cursor: pointer;
+    padding-right: 40px;
+  }
+
+  .field-error {
+    font-size: 0.78rem;
+    color: var(--error);
+    margin-top: 5px;
+    display: none;
+  }
+
+  .field.has-error input,
+  .field.has-error textarea,
+  .field.has-error select {
+    border-color: var(--error);
+  }
+
+  .field.has-error .field-error {
+    display: block;
+  }
+
+  .separator {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0 28px;
+  }
+
+  .btn {
+    width: 100%;
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .btn:hover { background: var(--gold-dark); }
+  .btn:active { transform: scale(0.99); }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 24px 0 8px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+
+  .loading .spinner {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 12px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .success-msg h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .success-msg p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .progress-bar-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #4caf82;
+    border-radius: 99px;
+    transition: width linear;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 28px 20px; }
+    .header h1 { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="header">
+    <h1>Quero conhecer você</h1>
+    <div class="divider"></div>
+    <p>Preencha com cuidado. Essas respostas chegam direto pra mim antes da nossa conversa.</p>
+  </div>
+
+  <div class="card">
+    <div id="form-area">
+      <form id="mainForm" novalidate>
+
+        <div class="field" id="f-nome">
+          <label>Nome <span class="required">*</span></label>
+          <input type="text" name="nome" placeholder="Seu nome completo">
+          <div class="field-error">Preencha seu nome.</div>
+        </div>
+
+        <div class="field" id="f-email">
+          <label>Email <span class="required">*</span></label>
+          <input type="email" name="email" placeholder="seuemail@exemplo.com">
+          <div class="field-error">Email inválido.</div>
+        </div>
+
+        <div class="field" id="f-telefone">
+          <label>Telefone / WhatsApp (com DDD) <span class="required">*</span></label>
+          <input type="tel" name="telefone" placeholder="(00) 00000-0000">
+          <div class="field-error">Preencha seu telefone.</div>
+        </div>
+
+        <div class="field" id="f-instagram">
+          <label>Qual seu @ do Instagram?</label>
+          <input type="text" name="instagram" placeholder="@seuperfil">
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="field" id="f-profissao">
+          <label>Especifique sua profissão e forma de atuação <span class="required">*</span></label>
+          <textarea name="profissao" placeholder="Ex: médica autônoma, servidora pública, sócia de empresa..."></textarea>
+          <div class="field-error">Preencha sua profissão.</div>
+        </div>
+
+        <div class="field" id="f-dor">
+          <label>Na sua vida financeira, qual é a sua maior dor hoje? <span class="required">*</span></label>
+          <textarea name="dor" placeholder="Conta com suas palavras..."></textarea>
+          <div class="field-error">Preencha este campo.</div>
+        </div>
+
+        <div class="field" id="f-situacao">
+          <label>Quais situações abaixo representam melhor a sua situação atual? <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select name="situacao">
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="dividas">Compromete mais de 20% da renda com dívidas.</option>
+              <option value="gasta-tudo">Ganha bem, mas gasta quase tudo e poupa menos do que gostaria.</option>
+              <option value="nao-sabe-investir">Consegue economizar, mas não sabe onde investir e às vezes gasta o que guardou.</option>
+              <option value="poupa-muito">Poupa mais de 50%, mas tem dúvidas sobre como investir melhor.</option>
+            </select>
+          </div>
+          <div class="field-error">Selecione uma opção.</div>
+        </div>
+
+        <div class="field" id="f-renda">
+          <label>Qual a sua faixa de Renda Mensal Líquida? <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select name="renda">
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="ate-5k">Até R$ 5.000</option>
+              <option value="5k-7k">De R$ 5.000 a R$ 7.000</option>
+              <option value="7k-12k">De R$ 7.000 a R$ 12.000</option>
+              <option value="12k-18k">De R$ 12.000 a R$ 18.000</option>
+              <option value="18k-50k">De R$ 18.000 a R$ 50.000</option>
+              <option value="acima-50k">Acima de R$ 50.000</option>
+            </select>
+          </div>
+          <div class="field-error">Selecione uma opção.</div>
+        </div>
+
+        <div class="field" id="f-objetivo">
+          <label>Qual o objetivo que você precisa alcançar na sua vida financeira ao final de 12 meses para saber que valeu a pena a nossa jornada juntos? <span class="required">*</span></label>
+          <textarea name="objetivo" placeholder="Seja específica..."></textarea>
+          <div class="field-error">Preencha este campo.</div>
+        </div>
+
+        <div class="field" id="f-autonomia">
+          <label>Para tomar a decisão de acessar o Método, você tem total autonomia ou precisa de mais alguém? Quem? <span class="required">*</span></label>
+          <input type="text" name="autonomia" placeholder="Ex: tenho total autonomia / preciso falar com meu marido">
+          <div class="field-error">Preencha este campo.</div>
+        </div>
+
+        <div id="erroEnvio" style="display:none; background:#fdf0f0; border:1px solid #e8c0c0; border-radius:8px; padding:14px 16px; margin-bottom:16px; font-size:0.85rem; color:#8b2020; line-height:1.5;">
+          Houve um problema ao enviar suas respostas. Tente novamente. Se o erro persistir, entre em contato pelo WhatsApp.
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Enviar</button>
+
+      </form>
+
+      <div class="loading" id="loadingArea">
+        <div class="spinner"></div>
+        Enviando suas respostas...
+      </div>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <h2>Respostas recebidas.</h2>
+      <div class="divider"></div>
+      <p>Redirecionando você agora...</p>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =============================================
+  // CONFIGURAÇÃO — edite apenas esta seção
+  // =============================================
+
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzkzM49P6DgZ0N6pIK5D4I35CvmkyZ_twP7FS9Y0LJOsOXTnJ7ii0rUrtfJAfo2-yMocQ/exec';
+
+  const RENDAS_ALTO = ['7k-12k', '12k-18k', '18k-50k', 'acima-50k'];
+  const URL_AGENDAMENTO = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  const WHATSAPP_JEANE = '5561999245689';
+  const MSG_WHATSAPP = 'Oi! Preenchi o formulário da consultoria e quero saber mais';
+
+  // =============================================
+
+  // Captura UTMs da URL da página
+  function getUTMs() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      utm_source:   params.get('utm_source')   || '',
+      utm_medium:   params.get('utm_medium')   || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content:  params.get('utm_content')  || ''
+    };
+  }
+
+  const form = document.getElementById('mainForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const loadingArea = document.getElementById('loadingArea');
+  const successMsg = document.getElementById('successMsg');
+  const erroEnvio = document.getElementById('erroEnvio');
+
+  function getRedirectUrl(renda) {
+    if (RENDAS_ALTO.includes(renda)) {
+      return URL_AGENDAMENTO;
+    } else {
+      return 'https://wa.me/' + WHATSAPP_JEANE + '?text=' + encodeURIComponent(MSG_WHATSAPP);
+    }
+  }
+
+  function validateField(fieldId, input) {
+    const field = document.getElementById(fieldId);
+    const value = input.value.trim();
+    let valid = true;
+    if (input.closest('.field').querySelector('label .required')) {
+      if (!value) valid = false;
+    }
+    if (input.type === 'email' && value) {
+      valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+    field.classList.toggle('has-error', !valid);
+    return valid;
+  }
+
+  // Envia via script tag (único jeito de ler resposta do Apps Script sem CORS)
+  function enviarDados(payload) {
+    return new Promise(function(resolve) {
+      const callbackName = 'cb_' + Date.now();
+      const timeout = setTimeout(function() {
+        window[callbackName] = null;
+        resolve(false);
+      }, 10000);
+
+      // Apps Script não suporta JSONP nativo, então lemos via fetch normal
+      // O Apps Script retorna JSON com header permissivo quando acessado via GET direto
+      const params = new URLSearchParams(payload).toString();
+      const url = APPS_SCRIPT_URL + '?' + params;
+
+      fetch(url, { method: 'GET' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          clearTimeout(timeout);
+          resolve(data.status === 'ok');
+        })
+        .catch(function() {
+          clearTimeout(timeout);
+          // Se fetch falhar por CORS, tenta via script tag como fallback
+          // e assume sucesso após 5s (comportamento anterior)
+          const script = document.createElement('script');
+          const fallbackTimeout = setTimeout(function() {
+            document.head.removeChild(script);
+            resolve(true); // fallback otimista: assume que gravou
+          }, 5000);
+          script.onerror = function() {
+            clearTimeout(fallbackTimeout);
+            resolve(false);
+          };
+          script.src = url;
+          document.head.appendChild(script);
+        });
+    });
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    erroEnvio.style.display = 'none';
+
+    const fields = [
+      { id: 'f-nome', input: form.nome },
+      { id: 'f-email', input: form.email },
+      { id: 'f-telefone', input: form.telefone },
+      { id: 'f-profissao', input: form.profissao },
+      { id: 'f-dor', input: form.dor },
+      { id: 'f-situacao', input: form.situacao },
+      { id: 'f-renda', input: form.renda },
+      { id: 'f-objetivo', input: form.objetivo },
+      { id: 'f-autonomia', input: form.autonomia },
+    ];
+
+    let allValid = true;
+    fields.forEach(function(f) {
+      if (!validateField(f.id, f.input)) allValid = false;
+    });
+
+    if (!allValid) {
+      const firstError = document.querySelector('.has-error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const renda = form.renda.value;
+
+    const payload = {
+      nome: form.nome.value.trim(),
+      email: form.email.value.trim(),
+      telefone: form.telefone.value.trim(),
+      instagram: form.instagram.value.trim(),
+      profissao: form.profissao.value.trim(),
+      dor: form.dor.value.trim(),
+      situacao: form.situacao.value,
+      renda: form.renda.options[form.renda.selectedIndex].text,
+      objetivo: form.objetivo.value.trim(),
+      autonomia: form.autonomia.value.trim(),
+      data: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+      ...getUTMs()
+    };
+
+    form.style.display = 'none';
+    loadingArea.style.display = 'block';
+    submitBtn.disabled = true;
+
+    const enviado = await enviarDados(payload);
+
+    loadingArea.style.display = 'none';
+
+    if (enviado) {
+      successMsg.style.display = 'block';
+
+      // Anima a barra de progresso
+      var bar = document.getElementById('progressBar');
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      setTimeout(function() {
+        bar.style.transition = 'width 1.6s linear';
+        bar.style.width = '100%';
+      }, 50);
+
+      setTimeout(function() {
+        window.location.href = getRedirectUrl(renda);
+      }, 1800);
+    } else {
+      form.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Tentar novamente';
+      erroEnvio.style.display = 'block';
+      erroEnvio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>
+</body>
+</html>
