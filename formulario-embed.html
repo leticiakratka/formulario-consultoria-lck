@@ -1,0 +1,585 @@
+<!--
+  ==========================================================
+  FORMULÁRIO CONSULTORIA LCK — VERSÃO EMBED
+  ==========================================================
+  Pra usar no Popup Maker / Elementor / qualquer plugin de
+  popup do WordPress: copie TUDO desse arquivo e cole no
+  campo de conteúdo HTML do popup.
+
+  CSS está escopado em .lck-embed — não vaza pra LP.
+  JS captura UTMs da URL da LP automaticamente.
+  ==========================================================
+-->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+.lck-embed {
+  --lck-bg: #f5f2ed;
+  --lck-card: #eee9e1;
+  --lck-border: #d4cec4;
+  --lck-gold: #b09a6b;
+  --lck-gold-dark: #8c7a52;
+  --lck-text: #2a2520;
+  --lck-text-light: #6b6259;
+  --lck-input-bg: #faf8f5;
+  --lck-error: #c0392b;
+  --lck-radius: 8px;
+
+  background: var(--lck-bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--lck-text);
+  padding: 32px 16px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.lck-embed *,
+.lck-embed *::before,
+.lck-embed *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.lck-embed .lck-wrapper {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.lck-embed .lck-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.lck-embed .lck-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--lck-text);
+  margin-bottom: 12px;
+}
+
+.lck-embed .lck-header p {
+  font-size: 0.9rem;
+  color: var(--lck-text-light);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.lck-embed .lck-divider {
+  width: 48px;
+  height: 1px;
+  background: var(--lck-gold);
+  margin: 20px auto;
+}
+
+.lck-embed .lck-card {
+  background: var(--lck-card);
+  border-radius: 16px;
+  padding: 40px 36px;
+  border: 1px solid var(--lck-border);
+}
+
+.lck-embed .lck-field {
+  margin-bottom: 28px;
+}
+
+.lck-embed label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--lck-text);
+  margin-bottom: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.lck-embed label .lck-required {
+  color: var(--lck-error);
+  margin-left: 4px;
+}
+
+.lck-embed input[type="text"],
+.lck-embed input[type="email"],
+.lck-embed input[type="tel"],
+.lck-embed textarea,
+.lck-embed select {
+  width: 100%;
+  background: var(--lck-input-bg);
+  border: 1px solid var(--lck-border);
+  border-radius: var(--lck-radius);
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--lck-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+
+.lck-embed input[type="text"]:focus,
+.lck-embed input[type="email"]:focus,
+.lck-embed input[type="tel"]:focus,
+.lck-embed textarea:focus,
+.lck-embed select:focus {
+  border-color: var(--lck-gold);
+  box-shadow: 0 0 0 3px rgba(176, 154, 107, 0.12);
+}
+
+.lck-embed textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+.lck-embed .lck-select-wrapper {
+  position: relative;
+}
+
+.lck-embed .lck-select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--lck-gold);
+  pointer-events: none;
+}
+
+.lck-embed select {
+  cursor: pointer;
+  padding-right: 40px;
+}
+
+.lck-embed .lck-field-error {
+  font-size: 0.78rem;
+  color: var(--lck-error);
+  margin-top: 5px;
+  display: none;
+}
+
+.lck-embed .lck-field.lck-has-error input,
+.lck-embed .lck-field.lck-has-error textarea,
+.lck-embed .lck-field.lck-has-error select {
+  border-color: var(--lck-error);
+}
+
+.lck-embed .lck-field.lck-has-error .lck-field-error {
+  display: block;
+}
+
+.lck-embed .lck-separator {
+  height: 1px;
+  background: var(--lck-border);
+  margin: 8px 0 28px;
+}
+
+.lck-embed .lck-btn {
+  width: 100%;
+  background: var(--lck-gold);
+  color: #fff;
+  border: none;
+  border-radius: var(--lck-radius);
+  padding: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 8px;
+}
+
+.lck-embed .lck-btn:hover { background: var(--lck-gold-dark); }
+.lck-embed .lck-btn:active { transform: scale(0.99); }
+
+.lck-embed .lck-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lck-embed .lck-loading {
+  display: none;
+  text-align: center;
+  padding: 24px 0 8px;
+  color: var(--lck-text-light);
+  font-size: 0.85rem;
+}
+
+.lck-embed .lck-loading .lck-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--lck-border);
+  border-top-color: var(--lck-gold);
+  border-radius: 50%;
+  animation: lck-spin 0.7s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes lck-spin {
+  to { transform: rotate(360deg); }
+}
+
+.lck-embed .lck-success-msg {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.lck-embed .lck-success-msg h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--lck-text);
+}
+
+.lck-embed .lck-success-msg p {
+  color: var(--lck-text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.lck-embed .lck-progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: var(--lck-border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.lck-embed .lck-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #4caf82;
+  border-radius: 99px;
+  transition: width linear;
+}
+
+@media (max-width: 480px) {
+  .lck-embed .lck-card { padding: 28px 20px; }
+  .lck-embed .lck-header h1 { font-size: 1.7rem; }
+}
+</style>
+
+<div class="lck-embed">
+  <div class="lck-wrapper">
+    <div class="lck-header">
+      <h1>Quero conhecer você</h1>
+      <div class="lck-divider"></div>
+      <p>Preencha com cuidado. Essas respostas chegam direto pra mim antes da nossa conversa.</p>
+    </div>
+
+    <div class="lck-card">
+      <div id="lck-form-area">
+        <form id="lckMainForm" novalidate>
+
+          <div class="lck-field" id="lck-f-nome">
+            <label>Nome <span class="lck-required">*</span></label>
+            <input type="text" name="nome" placeholder="Seu nome completo">
+            <div class="lck-field-error">Preencha seu nome.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-email">
+            <label>Email <span class="lck-required">*</span></label>
+            <input type="email" name="email" placeholder="seuemail@exemplo.com">
+            <div class="lck-field-error">Email inválido.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-telefone">
+            <label>Telefone / WhatsApp (com DDD) <span class="lck-required">*</span></label>
+            <input type="tel" name="telefone" placeholder="(00) 00000-0000 ou +código internacional" inputmode="tel" maxlength="20" autocomplete="tel">
+            <div class="lck-field-error">Telefone inválido. Use DDD (10-11 dígitos) ou +código internacional.</div>
+          </div>
+
+          <div class="lck-separator"></div>
+
+          <div class="lck-field" id="lck-f-profissao">
+            <label>Especifique sua profissão e forma de atuação <span class="lck-required">*</span></label>
+            <textarea name="profissao" placeholder="Ex: médica autônoma, servidora pública, sócia de empresa..."></textarea>
+            <div class="lck-field-error">Preencha sua profissão.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-dor">
+            <label>Na sua vida financeira, qual é a sua maior dor hoje? <span class="lck-required">*</span></label>
+            <textarea name="dor" placeholder="Conta com suas palavras..."></textarea>
+            <div class="lck-field-error">Preencha este campo.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-situacao">
+            <label>Quais situações abaixo representam melhor a sua situação atual? <span class="lck-required">*</span></label>
+            <div class="lck-select-wrapper">
+              <select name="situacao">
+                <option value="" disabled selected>Selecione uma opção</option>
+                <option value="dividas">Compromete mais de 20% da renda com dívidas.</option>
+                <option value="gasta-tudo">Ganha bem, mas gasta quase tudo e poupa menos do que gostaria.</option>
+                <option value="nao-sabe-investir">Consegue economizar, mas não sabe onde investir e às vezes gasta o que guardou.</option>
+                <option value="poupa-muito">Poupa mais de 50%, mas tem dúvidas sobre como investir melhor.</option>
+              </select>
+            </div>
+            <div class="lck-field-error">Selecione uma opção.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-renda">
+            <label>Qual a sua faixa de Renda Mensal Líquida? <span class="lck-required">*</span></label>
+            <div class="lck-select-wrapper">
+              <select name="renda">
+                <option value="" disabled selected>Selecione uma opção</option>
+                <option value="ate-5k">Até R$ 5.000</option>
+                <option value="5k-7k">De R$ 5.000 a R$ 7.000</option>
+                <option value="7k-12k">De R$ 7.000 a R$ 12.000</option>
+                <option value="12k-18k">De R$ 12.000 a R$ 18.000</option>
+                <option value="18k-50k">De R$ 18.000 a R$ 50.000</option>
+                <option value="acima-50k">Acima de R$ 50.000</option>
+              </select>
+            </div>
+            <div class="lck-field-error">Selecione uma opção.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-autonomia">
+            <label>Para tomar a decisão de acessar o Método, você tem total autonomia ou precisa de mais alguém? Quem? <span class="lck-required">*</span></label>
+            <input type="text" name="autonomia" placeholder="Ex: tenho total autonomia / preciso falar com meu marido">
+            <div class="lck-field-error">Preencha este campo.</div>
+          </div>
+
+          <div class="lck-field" id="lck-f-instagram">
+            <label>Qual seu @ do Instagram?</label>
+            <input type="text" name="instagram" placeholder="@seuperfil">
+          </div>
+
+          <div id="lck-erroEnvio" style="display:none; background:#fdf0f0; border:1px solid #e8c0c0; border-radius:8px; padding:14px 16px; margin-bottom:16px; font-size:0.85rem; color:#8b2020; line-height:1.5;">
+            Houve um problema ao enviar suas respostas. Tente novamente. Se o erro persistir, entre em contato pelo WhatsApp.
+          </div>
+
+          <button type="submit" class="lck-btn" id="lck-submitBtn">Enviar</button>
+
+        </form>
+
+        <div class="lck-loading" id="lck-loadingArea">
+          <div class="lck-spinner"></div>
+          Enviando suas respostas...
+        </div>
+      </div>
+
+      <div class="lck-success-msg" id="lck-successMsg">
+        <h2>Respostas recebidas.</h2>
+        <div class="lck-divider"></div>
+        <p id="lck-redirectMsg">Redirecionando você agora...</p>
+        <div class="lck-progress-bar-track">
+          <div class="lck-progress-bar-fill" id="lck-progressBar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // =============================================
+  // CONFIGURAÇÃO — edite apenas esta seção
+  // =============================================
+
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpK8i1m7VqTTmFpR9Ijfg0X-7JawzR3XuAcIETvercPAqgnJaSoiexPO5KhE4MyDuldA/exec';
+
+  const RENDAS_ALTO = ['7k-12k', '12k-18k', '18k-50k', 'acima-50k'];
+  const URL_AGENDAMENTO = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  const WHATSAPP_JEANE = '5561999245689';
+  const MSG_WHATSAPP = 'Oi! Preenchi o formulário da consultoria e quero saber mais';
+
+  // =============================================
+
+  // Captura UTMs da URL da LP (página onde o popup está)
+  function getUTMs() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      utm_source:   params.get('utm_source')   || '',
+      utm_medium:   params.get('utm_medium')   || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content:  params.get('utm_content')  || '',
+      utm_term:     params.get('utm_term')     || '',
+      fbclid:       params.get('fbclid')       || '',
+      gclid:        params.get('gclid')        || ''
+    };
+  }
+
+  const root = document.querySelector('.lck-embed');
+  const form = root.querySelector('#lckMainForm');
+  const submitBtn = root.querySelector('#lck-submitBtn');
+  const loadingArea = root.querySelector('#lck-loadingArea');
+  const successMsg = root.querySelector('#lck-successMsg');
+  const erroEnvio = root.querySelector('#lck-erroEnvio');
+
+  function getRedirectUrl(renda) {
+    if (RENDAS_ALTO.includes(renda)) {
+      return URL_AGENDAMENTO;
+    } else {
+      return 'https://wa.me/' + WHATSAPP_JEANE + '?text=' + encodeURIComponent(MSG_WHATSAPP);
+    }
+  }
+
+  function validateField(fieldId, input) {
+    const field = root.querySelector('#' + fieldId);
+    const value = input.value.trim();
+    let valid = true;
+    if (input.closest('.lck-field').querySelector('label .lck-required')) {
+      if (!value) valid = false;
+    }
+    if (input.type === 'email' && value) {
+      valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+    if (input.type === 'tel' && value) {
+      const digits = value.replace(/\D/g, '');
+      if (value.trim().startsWith('+')) {
+        valid = digits.length >= 8 && digits.length <= 15;
+      } else {
+        valid = digits.length === 10 || digits.length === 11;
+      }
+    }
+    field.classList.toggle('lck-has-error', !valid);
+    return valid;
+  }
+
+  // Telefone: BR aplica máscara (00) 00000-0000; internacional (começa com +) aceita só + e dígitos
+  const telefoneInput = form.querySelector('input[name="telefone"]');
+  telefoneInput.addEventListener('input', function(e) {
+    const raw = e.target.value;
+    if (raw.trim().startsWith('+')) {
+      const digits = raw.replace(/\D/g, '').slice(0, 15);
+      e.target.value = '+' + digits;
+    } else {
+      let v = raw.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+      } else if (v.length > 0) {
+        v = '(' + v;
+      }
+      e.target.value = v;
+    }
+  });
+
+  function enviarDados(payload) {
+    return new Promise(function(resolve) {
+      const timeout = setTimeout(function() {
+        resolve(false);
+      }, 10000);
+
+      const params = new URLSearchParams(payload).toString();
+      const url = APPS_SCRIPT_URL + '?' + params;
+
+      fetch(url, { method: 'GET' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          clearTimeout(timeout);
+          resolve(data.status === 'ok');
+        })
+        .catch(function() {
+          clearTimeout(timeout);
+          const script = document.createElement('script');
+          const fallbackTimeout = setTimeout(function() {
+            try { document.head.removeChild(script); } catch(e) {}
+            resolve(true);
+          }, 5000);
+          script.onerror = function() {
+            clearTimeout(fallbackTimeout);
+            resolve(false);
+          };
+          script.src = url;
+          document.head.appendChild(script);
+        });
+    });
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    erroEnvio.style.display = 'none';
+
+    const fields = [
+      { id: 'lck-f-nome', input: form.nome },
+      { id: 'lck-f-email', input: form.email },
+      { id: 'lck-f-telefone', input: form.telefone },
+      { id: 'lck-f-profissao', input: form.profissao },
+      { id: 'lck-f-dor', input: form.dor },
+      { id: 'lck-f-situacao', input: form.situacao },
+      { id: 'lck-f-renda', input: form.renda },
+      { id: 'lck-f-autonomia', input: form.autonomia },
+    ];
+
+    let allValid = true;
+    fields.forEach(function(f) {
+      if (!validateField(f.id, f.input)) allValid = false;
+    });
+
+    if (!allValid) {
+      const firstError = root.querySelector('.lck-has-error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const renda = form.renda.value;
+
+    const payload = {
+      nome: form.nome.value.trim(),
+      email: form.email.value.trim(),
+      telefone: form.telefone.value.trim(),
+      instagram: form.instagram.value.trim(),
+      profissao: form.profissao.value.trim(),
+      dor: form.dor.value.trim(),
+      situacao: form.situacao.value,
+      renda: form.renda.options[form.renda.selectedIndex].text,
+      autonomia: form.autonomia.value.trim(),
+      data: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+      ...getUTMs()
+    };
+
+    form.style.display = 'none';
+    loadingArea.style.display = 'block';
+    submitBtn.disabled = true;
+
+    const enviado = await enviarDados(payload);
+
+    loadingArea.style.display = 'none';
+
+    if (enviado) {
+      const isAlto = RENDAS_ALTO.includes(renda);
+      root.querySelector('#lck-redirectMsg').textContent = isAlto
+        ? 'Redirecionando para escolher seu horário...'
+        : 'Redirecionando você agora...';
+      successMsg.style.display = 'block';
+
+      var bar = root.querySelector('#lck-progressBar');
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      setTimeout(function() {
+        bar.style.transition = 'width 1.6s linear';
+        bar.style.width = '100%';
+      }, 50);
+
+      setTimeout(function() {
+        window.location.href = getRedirectUrl(renda);
+      }, 1800);
+    } else {
+      form.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Tentar novamente';
+      erroEnvio.style.display = 'block';
+      erroEnvio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+})();
+</script>
