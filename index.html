@@ -289,13 +289,8 @@
 
         <div class="field" id="f-telefone">
           <label>Telefone / WhatsApp (com DDD) <span class="required">*</span></label>
-          <input type="tel" name="telefone" placeholder="(00) 00000-0000">
-          <div class="field-error">Preencha seu telefone.</div>
-        </div>
-
-        <div class="field" id="f-instagram">
-          <label>Qual seu @ do Instagram?</label>
-          <input type="text" name="instagram" placeholder="@seuperfil">
+          <input type="tel" name="telefone" placeholder="(00) 00000-0000" inputmode="numeric" maxlength="15" autocomplete="tel">
+          <div class="field-error">Telefone inválido. Use DDD + número (10 ou 11 dígitos).</div>
         </div>
 
         <div class="separator"></div>
@@ -342,16 +337,15 @@
           <div class="field-error">Selecione uma opção.</div>
         </div>
 
-        <div class="field" id="f-objetivo">
-          <label>Qual o objetivo que você precisa alcançar na sua vida financeira ao final de 12 meses para saber que valeu a pena a nossa jornada juntos? <span class="required">*</span></label>
-          <textarea name="objetivo" placeholder="Seja específica..."></textarea>
-          <div class="field-error">Preencha este campo.</div>
-        </div>
-
         <div class="field" id="f-autonomia">
           <label>Para tomar a decisão de acessar o Método, você tem total autonomia ou precisa de mais alguém? Quem? <span class="required">*</span></label>
           <input type="text" name="autonomia" placeholder="Ex: tenho total autonomia / preciso falar com meu marido">
           <div class="field-error">Preencha este campo.</div>
+        </div>
+
+        <div class="field" id="f-instagram">
+          <label>Qual seu @ do Instagram?</label>
+          <input type="text" name="instagram" placeholder="@seuperfil">
         </div>
 
         <div id="erroEnvio" style="display:none; background:#fdf0f0; border:1px solid #e8c0c0; border-radius:8px; padding:14px 16px; margin-bottom:16px; font-size:0.85rem; color:#8b2020; line-height:1.5;">
@@ -428,9 +422,29 @@
     if (input.type === 'email' && value) {
       valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
+    if (input.type === 'tel' && value) {
+      const digits = value.replace(/\D/g, '');
+      valid = digits.length === 10 || digits.length === 11;
+    }
     field.classList.toggle('has-error', !valid);
     return valid;
   }
+
+  // Máscara e filtro de telefone: aceita apenas dígitos e formata (00) 00000-0000
+  const telefoneInput = document.querySelector('input[name="telefone"]');
+  telefoneInput.addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 10) {
+      v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+    } else if (v.length > 6) {
+      v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+    } else if (v.length > 2) {
+      v = v.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+    } else if (v.length > 0) {
+      v = '(' + v;
+    }
+    e.target.value = v;
+  });
 
   // Envia via script tag (único jeito de ler resposta do Apps Script sem CORS)
   function enviarDados(payload) {
@@ -484,7 +498,6 @@
       { id: 'f-dor', input: form.dor },
       { id: 'f-situacao', input: form.situacao },
       { id: 'f-renda', input: form.renda },
-      { id: 'f-objetivo', input: form.objetivo },
       { id: 'f-autonomia', input: form.autonomia },
     ];
 
@@ -510,7 +523,6 @@
       dor: form.dor.value.trim(),
       situacao: form.situacao.value,
       renda: form.renda.options[form.renda.selectedIndex].text,
-      objetivo: form.objetivo.value.trim(),
       autonomia: form.autonomia.value.trim(),
       data: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
       ...getUTMs()
