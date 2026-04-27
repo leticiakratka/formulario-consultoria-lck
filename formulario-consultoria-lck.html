@@ -365,7 +365,7 @@
     <div class="success-msg" id="successMsg">
       <h2>Respostas recebidas.</h2>
       <div class="divider"></div>
-      <p>Redirecionando você agora...</p>
+      <p id="redirectMsg">Redirecionando você agora...</p>
       <div class="progress-bar-track">
         <div class="progress-bar-fill" id="progressBar"></div>
       </div>
@@ -547,6 +547,10 @@
     loadingArea.style.display = 'none';
 
     if (enviado) {
+      const isAlto = RENDAS_ALTO.includes(renda);
+      document.getElementById('redirectMsg').textContent = isAlto
+        ? 'Redirecionando para escolher seu horário...'
+        : 'Redirecionando você agora...';
       successMsg.style.display = 'block';
 
       // Anima a barra de progresso
