@@ -74,14 +74,25 @@ function doGet(e) {
 
 function dispararWebhook(dados) {
   try {
-    UrlFetchApp.fetch(WEBHOOK_URL, {
+    Logger.log('Disparando webhook para: ' + WEBHOOK_URL);
+    Logger.log('Payload: ' + JSON.stringify(dados));
+
+    const response = UrlFetchApp.fetch(WEBHOOK_URL, {
       method: 'post',
       contentType: 'application/json',
       payload: JSON.stringify(dados),
       muteHttpExceptions: true
     });
+
+    const code = response.getResponseCode();
+    const body = response.getContentText();
+    Logger.log('Webhook respondeu ' + code + ': ' + body);
+
+    if (code < 200 || code >= 300) {
+      Logger.log('⚠️ Webhook retornou status NÃO-OK: ' + code);
+    }
   } catch (err) {
-    Logger.log('Erro ao disparar webhook: ' + err.toString());
+    Logger.log('❌ Erro ao chamar webhook: ' + err.toString());
   }
 }
 
