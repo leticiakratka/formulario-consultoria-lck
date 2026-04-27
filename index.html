@@ -289,8 +289,8 @@
 
         <div class="field" id="f-telefone">
           <label>Telefone / WhatsApp (com DDD) <span class="required">*</span></label>
-          <input type="tel" name="telefone" placeholder="(00) 00000-0000" inputmode="numeric" maxlength="15" autocomplete="tel">
-          <div class="field-error">Telefone inválido. Use DDD + número (10 ou 11 dígitos).</div>
+          <input type="tel" name="telefone" placeholder="(00) 00000-0000 ou +código internacional" inputmode="tel" maxlength="20" autocomplete="tel">
+          <div class="field-error">Telefone inválido. Use DDD (10-11 dígitos) ou +código internacional.</div>
         </div>
 
         <div class="separator"></div>
@@ -424,26 +424,36 @@
     }
     if (input.type === 'tel' && value) {
       const digits = value.replace(/\D/g, '');
-      valid = digits.length === 10 || digits.length === 11;
+      if (value.trim().startsWith('+')) {
+        valid = digits.length >= 8 && digits.length <= 15;
+      } else {
+        valid = digits.length === 10 || digits.length === 11;
+      }
     }
     field.classList.toggle('has-error', !valid);
     return valid;
   }
 
-  // Máscara e filtro de telefone: aceita apenas dígitos e formata (00) 00000-0000
+  // Telefone: BR aplica máscara (00) 00000-0000; internacional (começa com +) aceita só + e dígitos
   const telefoneInput = document.querySelector('input[name="telefone"]');
   telefoneInput.addEventListener('input', function(e) {
-    let v = e.target.value.replace(/\D/g, '').slice(0, 11);
-    if (v.length > 10) {
-      v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
-    } else if (v.length > 6) {
-      v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
-    } else if (v.length > 2) {
-      v = v.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
-    } else if (v.length > 0) {
-      v = '(' + v;
+    const raw = e.target.value;
+    if (raw.trim().startsWith('+')) {
+      const digits = raw.replace(/\D/g, '').slice(0, 15);
+      e.target.value = '+' + digits;
+    } else {
+      let v = raw.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+      } else if (v.length > 0) {
+        v = '(' + v;
+      }
+      e.target.value = v;
     }
-    e.target.value = v;
   });
 
   // Envia via script tag (único jeito de ler resposta do Apps Script sem CORS)
