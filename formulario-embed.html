@@ -394,7 +394,10 @@
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0tNcLGdZGKjbRj8lYAHQ365pD-gEEPbjLtpPSXcLG0V0gK2axVWC5dSz7RMu0d4cfxg/exec';
 
   const RENDAS_ALTO = ['7k-12k', '12k-18k', '18k-50k', 'acima-50k'];
-  const URL_AGENDAMENTO = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  // Renda acima de 18k agenda direto com a Letícia; de 7k a 18k vai pra Vanessa
+  const RENDAS_LETICIA = ['18k-50k', 'acima-50k'];
+  const URL_AGENDAMENTO_VANESSA = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  const URL_AGENDAMENTO_LETICIA = 'https://calendar.app.google/HdEe5HMMkn7B3JDZ7';
   const WHATSAPP_JEANE = '5561999245689';
   const MSG_WHATSAPP = 'Oi! Preenchi o formulário da consultoria e quero saber mais';
 
@@ -422,8 +425,10 @@
   const erroEnvio = root.querySelector('#lck-erroEnvio');
 
   function getRedirectUrl(renda) {
-    if (RENDAS_ALTO.includes(renda)) {
-      return URL_AGENDAMENTO;
+    if (RENDAS_LETICIA.includes(renda)) {
+      return URL_AGENDAMENTO_LETICIA;
+    } else if (RENDAS_ALTO.includes(renda)) {
+      return URL_AGENDAMENTO_VANESSA;
     } else {
       return 'https://wa.me/' + WHATSAPP_JEANE + '?text=' + encodeURIComponent(MSG_WHATSAPP);
     }
