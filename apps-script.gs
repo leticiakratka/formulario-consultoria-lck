@@ -11,7 +11,7 @@
 // ================================================
 
 const SPREADSHEET_ID = '1udmviB74nlhtgWT7G9aSqwY593OQ7hYJEBLlhB3ZMl4';
-const SHEET_NAME = 'novas respostas';
+const SHEET_NAME = 'Novas respostas';
 const WEBHOOK_URL = 'https://n8nwebhook.leticiakratka.shop/webhook/forms-html';
 
 // CRM de Leads (Supabase Edge Function). O lead entra direto no CRM além de ir
